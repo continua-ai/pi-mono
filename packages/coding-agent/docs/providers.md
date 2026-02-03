@@ -21,7 +21,7 @@ Use `/login` in interactive mode, then select a provider:
 - Google Gemini CLI
 - Google Antigravity
 
-Use `/logout` to clear credentials. Tokens are stored in `~/.tinny-pi/agent/auth.json` and auto-refresh when expired.
+Use `/logout` to clear credentials. Tokens are stored in `~/.pi/agent/auth.json` and auto-refresh when expired.
 
 ### GitHub Copilot
 
@@ -69,7 +69,7 @@ tinny-pi
 
 ## Auth File
 
-Store credentials in `~/.tinny-pi/agent/auth.json`:
+Store credentials in `~/.pi/agent/auth.json`:
 
 ```json
 {

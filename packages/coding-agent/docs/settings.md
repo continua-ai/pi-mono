@@ -4,8 +4,8 @@ Pi uses JSON settings files with project settings overriding global settings.
 
 | Location | Scope |
 |----------|-------|
-| `~/.tinny-pi/agent/settings.json` | Global (all projects) |
-| `.tinny-pi/settings.json` | Project (current directory) |
+| `~/.pi/agent/settings.json` | Global (all projects) |
+| `.pi/settings.json` | Project (current directory) |
 
 Edit directly or use `/settings` for common options.
 
@@ -141,7 +141,7 @@ Tinny Pi defaults this on; upstream pi defaults it off.
 
 These settings define where to load extensions, skills, prompts, and themes from.
 
-Paths in `~/.tinny-pi/agent/settings.json` resolve relative to `~/.tinny-pi/agent`. Paths in `.tinny-pi/settings.json` resolve relative to `.tinny-pi`. Absolute paths and `~` are supported.
+Paths in `~/.pi/agent/settings.json` resolve relative to `~/.pi/agent`. Paths in `.pi/settings.json` resolve relative to `.tinny-pi`. Absolute paths and `~` are supported.
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
@@ -204,16 +204,16 @@ See [packages.md](packages.md) for package management details.
 
 ## Project Overrides
 
-Project settings (`.tinny-pi/settings.json`) override global settings. Nested objects are merged:
+Project settings (`.pi/settings.json`) override global settings. Nested objects are merged:
 
 ```json
-// ~/.tinny-pi/agent/settings.json (global)
+// ~/.pi/agent/settings.json (global)
 {
   "theme": "dark",
   "compaction": { "enabled": true, "reserveTokens": 16384 }
 }
 
-// .tinny-pi/settings.json (project)
+// .pi/settings.json (project)
 {
   "compaction": { "reserveTokens": 8192 }
 }

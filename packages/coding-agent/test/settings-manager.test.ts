@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "fs";
 import { join } from "path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { APP_NAME, CONFIG_DIR_NAME } from "../src/config.js";
 import { SettingsManager } from "../src/core/settings-manager.js";
 
 describe("SettingsManager", () => {
@@ -14,7 +15,7 @@ describe("SettingsManager", () => {
 			rmSync(testDir, { recursive: true });
 		}
 		mkdirSync(agentDir, { recursive: true });
-		mkdirSync(join(projectDir, ".pi"), { recursive: true });
+		mkdirSync(join(projectDir, CONFIG_DIR_NAME), { recursive: true });
 	});
 
 	afterEach(() => {
@@ -184,13 +185,13 @@ describe("SettingsManager", () => {
 	});
 
 	describe("terminal.scrollOutputOnly", () => {
-		it("defaults to false and persists updates", () => {
+		it("defaults to the app-specific value and persists updates", () => {
 			const settingsPath = join(agentDir, "settings.json");
 			writeFileSync(settingsPath, JSON.stringify({ terminal: { showImages: true } }));
 
 			const manager = SettingsManager.create(projectDir, agentDir);
 
-			expect(manager.getScrollOutputOnly()).toBe(false);
+			expect(manager.getScrollOutputOnly()).toBe(APP_NAME === "tinny-pi");
 
 			manager.setScrollOutputOnly(true);
 

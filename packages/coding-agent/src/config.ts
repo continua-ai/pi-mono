@@ -91,8 +91,13 @@ function resolveDefaultPackageDir(): string {
 const DEFAULT_PACKAGE_DIR = resolveDefaultPackageDir();
 const pkg = JSON.parse(readFileSync(join(DEFAULT_PACKAGE_DIR, "package.json"), "utf-8"));
 
-export const APP_NAME: string = pkg.piConfig?.name || "pi";
-export const CONFIG_DIR_NAME: string = pkg.piConfig?.configDir || ".pi";
+const pkgAppName = pkg.piConfig?.name || "pi";
+const pkgConfigDir = pkg.piConfig?.configDir || ".pi";
+const envAppName = process.env.PI_APP_NAME_OVERRIDE?.trim();
+const envConfigDir = process.env.PI_CONFIG_DIR_OVERRIDE?.trim();
+
+export const APP_NAME: string = envAppName?.length ? envAppName : pkgAppName;
+export const CONFIG_DIR_NAME: string = envConfigDir?.length ? envConfigDir : pkgConfigDir;
 export const VERSION: string = pkg.version;
 
 const ENV_PREFIX = APP_NAME.toUpperCase().replace(/[^A-Z0-9]/g, "_");

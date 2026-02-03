@@ -1813,6 +1813,7 @@ export class InteractiveMode {
 		this.defaultEditor.onAction("scrollOutputPageUp", () => this.handleScrollOutputPage(1));
 		this.defaultEditor.onAction("scrollOutputPageDown", () => this.handleScrollOutputPage(-1));
 		this.defaultEditor.onAction("toggleScrollOutputOnly", () => this.toggleScrollOutputOnly());
+		this.defaultEditor.onAction("selectInputAll", () => this.handleSelectInputAll());
 
 		this.defaultEditor.onChange = (text: string) => {
 			const wasBashMode = this.isBashMode;
@@ -1879,6 +1880,17 @@ export class InteractiveMode {
 		this.setScrollOutputEnabled(enabled);
 
 		this.showStatus(`Scroll output only: ${enabled ? "on" : "off"}`);
+	}
+
+	private handleSelectInputAll(): void {
+		this.outputSelection = null;
+		this.layout.setOutputSelection(null);
+		this.mouseDragActive = false;
+		this.mouseDragRegion = null;
+		this.editor.clearSelection?.();
+		this.editor.selectAll?.();
+		this.ui.setFocus(this.editor as Component);
+		this.ui.requestRender();
 	}
 
 	private handleMouseEvent(event: MouseEvent): void {
@@ -4322,6 +4334,7 @@ export class InteractiveMode {
 		const externalEditor = this.getAppKeyDisplay("externalEditor");
 		const followUp = this.getAppKeyDisplay("followUp");
 		const dequeue = this.getAppKeyDisplay("dequeue");
+		const selectInputAll = this.getAppKeyDisplay("selectInputAll");
 
 		let hotkeys = `
 **Navigation**
@@ -4347,6 +4360,7 @@ export class InteractiveMode {
 | \`${yank}\` | Paste the most-recently-deleted text |
 | \`${yankPop}\` | Cycle through the deleted text after pasting |
 | \`${undo}\` | Undo |
+| \`${selectInputAll}\` | Select all input text |
 
 **Other**
 | Key | Action |

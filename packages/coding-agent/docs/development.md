@@ -17,6 +17,25 @@ Run from source:
 ./pi-test.sh
 ```
 
+### Rebuilding + reinstalling the CLI locally
+
+From the repo root (no need to `cd` into the package):
+
+```bash
+npm run clean --workspace @mariozechner/pi-coding-agent
+npm run build --workspace @mariozechner/pi-coding-agent
+npm install -g ./packages/coding-agent
+```
+
+This rebuilds the CLI and reinstalls the global package without removing an existing `pi` install. The global install exposes both `pi` and `tinny-pi` binaries; they share the same `~/.pi/agent` config directory.
+
+For rapid iteration without touching your global install, you can link instead:
+
+```bash
+npm run build --workspace @mariozechner/pi-coding-agent
+npm link --workspace @mariozechner/pi-coding-agent
+```
+
 ## Forking / Rebranding
 
 Configure via `package.json`:
@@ -46,7 +65,7 @@ Never use `__dirname` directly for package assets.
 
 ## Debug Command
 
-`/debug` (hidden) writes to `~/.tinny-pi/agent/tinny-pi-debug.log`:
+`/debug` (hidden) writes to `~/.pi/agent/tinny-pi-debug.log`:
 - Rendered TUI lines with ANSI codes
 - Last messages sent to the LLM
 

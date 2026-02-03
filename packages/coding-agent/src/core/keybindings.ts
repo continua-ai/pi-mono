@@ -28,6 +28,7 @@ export type AppAction =
 	| "scrollOutputPageUp"
 	| "scrollOutputPageDown"
 	| "toggleScrollOutputOnly"
+	| "selectInputAll"
 	| "toggleSessionNamedFilter"
 	| "externalEditor"
 	| "followUp"
@@ -66,6 +67,7 @@ export const DEFAULT_APP_KEYBINDINGS: Record<AppAction, KeyId | KeyId[]> = {
 	scrollOutputPageUp: ["shift+pageUp", "ctrl+shift+up", "alt+shift+up"],
 	scrollOutputPageDown: ["shift+pageDown", "ctrl+shift+down", "alt+shift+down"],
 	toggleScrollOutputOnly: "ctrl+shift+m",
+	selectInputAll: "alt+a",
 	toggleSessionNamedFilter: "ctrl+n",
 	externalEditor: "ctrl+g",
 	followUp: "alt+enter",
@@ -99,6 +101,7 @@ const APP_ACTIONS: AppAction[] = [
 	"scrollOutputPageUp",
 	"scrollOutputPageDown",
 	"toggleScrollOutputOnly",
+	"selectInputAll",
 	"toggleSessionNamedFilter",
 	"externalEditor",
 	"followUp",

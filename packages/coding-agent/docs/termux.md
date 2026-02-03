@@ -20,7 +20,7 @@ pkg install nodejs termux-api git
 npm install -g @mariozechner/pi-coding-agent
 
 # Create config directory
-mkdir -p ~/.tinny-pi/agent
+mkdir -p ~/.pi/agent
 
 # Run tinny-pi
 tinny-pi
@@ -34,7 +34,7 @@ Image clipboard is not supported on Termux (the `ctrl+v` image paste feature wil
 
 ## Example AGENTS.md for Termux
 
-Create `~/.tinny-pi/agent/AGENTS.md` to help the agent understand the Termux environment:
+Create `~/.pi/agent/AGENTS.md` to help the agent understand the Termux environment:
 
 ```markdown
 # Agent Environment: Termux on Android

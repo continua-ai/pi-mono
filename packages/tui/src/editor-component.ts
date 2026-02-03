@@ -65,6 +65,9 @@ export interface EditorComponent extends Component {
 	/** Clear any active selection */
 	clearSelection?(): void;
 
+	/** Select all text in the editor */
+	selectAll?(): void;
+
 	// =========================================================================
 	// Autocomplete support (optional)
 	// =========================================================================

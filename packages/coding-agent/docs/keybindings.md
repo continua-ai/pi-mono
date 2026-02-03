@@ -1,6 +1,6 @@
 # Keybindings
 
-All keyboard shortcuts can be customized via `~/.tinny-pi/agent/keybindings.json`. Each action can be bound to one or more keys.
+All keyboard shortcuts can be customized via `~/.pi/agent/keybindings.json`. Each action can be bound to one or more keys.
 
 ## Key Format
 
@@ -65,6 +65,12 @@ Modifier combinations: `ctrl+shift+x`, `alt+ctrl+x`, `ctrl+shift+alt+x`, etc.
 |--------|---------|-------------|
 | `copy` | `ctrl+c` | Copy selection |
 | `pasteImage` | `ctrl+v` | Paste image from clipboard |
+
+### Selection (Editor)
+
+| Action | Default | Description |
+|--------|---------|-------------|
+| `selectInputAll` | `alt+a` | Select all text in the input editor |
 
 ### Application
 
@@ -134,7 +140,7 @@ Modifier combinations: `ctrl+shift+x`, `alt+ctrl+x`, `ctrl+shift+alt+x`, etc.
 
 ## Custom Configuration
 
-Create `~/.tinny-pi/agent/keybindings.json`:
+Create `~/.pi/agent/keybindings.json`:
 
 ```json
 {

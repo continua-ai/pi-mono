@@ -868,6 +868,27 @@ export class Editor implements Component, Focusable {
 		this.isMouseSelecting = false;
 	}
 
+	selectAll(): void {
+		if (this.isEditorEmpty()) {
+			this.clearSelection();
+			return;
+		}
+
+		const lastLineIndex = this.state.lines.length - 1;
+		const lastCol = this.state.lines[lastLineIndex]?.length ?? 0;
+
+		this.selectionAnchor = { line: 0, col: 0 };
+		this.selection = {
+			startLine: 0,
+			startCol: 0,
+			endLine: lastLineIndex,
+			endCol: lastCol,
+		};
+		this.isMouseSelecting = false;
+		this.state.cursorLine = lastLineIndex;
+		this.setCursorCol(lastCol);
+	}
+
 	beginMouseSelection(row: number, col: number): void {
 		if (this.autocompleteState) return;
 		const position = this.resolvePositionFromMouse(row, col);

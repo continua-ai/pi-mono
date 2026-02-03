@@ -5,8 +5,9 @@
  *
  * Test with: npx tsx src/cli-new.ts [args...]
  */
-process.title = "pi";
-
+import { APP_NAME } from "./config.js";
 import { main } from "./main.js";
+
+process.title = APP_NAME;
 
 main(process.argv.slice(2));
